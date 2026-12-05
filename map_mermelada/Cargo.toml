@@ -1,0 +1,28 @@
+[package]
+name = "map_mermelada"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20.1"
+bevy_egui = "0.43.1"
+rand = "0.10.4"
+
+# Optimización ligera para nuestro código en desarrollo: buena velocidad de FPS + compilación rápida
+[profile.dev]
+opt-level = 1
+
+# Optimización máxima para Bevy y todos los crates externos (solo se compilan una vez en caché)
+[profile.dev.package."*"]
+opt-level = 3
+
+# Perfil de lanzamiento en producción: máxima optimización global y LTO
+[profile.release]
+codegen-units = 1
+lto = "thin"
+
+# Perfil específico para exportar a navegador web (WebAssembly) minimizando tamaño de descarga
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+strip = "debuginfo"
