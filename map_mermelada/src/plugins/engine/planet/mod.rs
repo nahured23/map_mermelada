@@ -4,16 +4,14 @@
 |------------------------------------------------------------------------------------------------------------------------|
 */
 
-mod planet;
+pub mod qsc;
+pub mod test;
 
 use bevy::prelude::*;
 
-use planet::planet_api_plugin;
+use qsc::qsc_plugin;
+use test::testing_plugin;
 
-
-
-
-pub fn planet_plugin(app:&mut App){
-    app
-    .add_plugins(planet_api_plugin);
+pub fn planet_plugin(app: &mut App) {
+    app.add_plugins(qsc_plugin).add_plugins(testing_plugin);
 }
