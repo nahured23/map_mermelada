@@ -28,10 +28,10 @@ pub struct LodSettings {
 impl Default for LodSettings {
     fn default() -> Self {
         Self {
-            max_depth: 12,
-            detail: 2,
-            resolution: 8,
-            quality: 2.0,
+            max_depth: 24,
+            detail: 4,
+            resolution: 16,
+            quality: 4.0,
         }
     }
 }

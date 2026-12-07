@@ -3,7 +3,7 @@ use bevy::{
 };
 
 use crate::plugins::{
-    camera::camera_control::Camera,
+    camera::camera_control::{Camera,GravityOrientation,GravityFrame},
     engine::planet::qsc::face::{FaceLodTarget},
 };
 
@@ -21,13 +21,14 @@ fn setup(mut commands: Commands) {
     // Cámara voladora libre
     commands.spawn((
         Camera3d::default(),
-        Transform::from_xyz(15_000_000.0, 0.0, 0.0).looking_at(Vec3::ZERO, Vec3::Y), // 6378937.0
+        Transform::from_xyz(0.0, 0.0, 0.0).looking_at(Vec3::ZERO, Vec3::Y), // 6378937.0 15_000_000.0
         Projection::Perspective(PerspectiveProjection {
             far: 100_000_000.0, // 100 millones
             ..default()
         }),
         FreeCamera::default(),
         Camera,
+        GravityOrientation::new(Vec3::ZERO),
     ));
 }
 
@@ -38,6 +39,8 @@ fn setup(mut commands: Commands) {
 |------------------------------------------------------------------------------------------------------------------------|
 */
 
+fn upper(){}
+
 /*
 |------------------------------------------------------------------------------------------------------------------------|
 |-------------------------------------------------------|PLUGINS|--------------------------------------------------------|
@@ -46,6 +49,5 @@ fn setup(mut commands: Commands) {
 
 pub fn fly_camera_plugin(app:&mut App){
     app
-    .add_plugins( FreeCameraPlugin)
-    .add_systems(Startup,setup);
+    .add_plugins( FreeCameraPlugin);
 }

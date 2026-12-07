@@ -5,8 +5,9 @@ use bevy::{
 };
 
 pub fn grid_ground_debug(app: &mut App) {
-    app.add_systems(Startup, spawn_debug_grid)
-        .add_systems(Update, draw_debug_axes_gizmos);
+    app;
+      //.add_systems(Startup, spawn_debug_grid)
+      //.add_systems(Update, draw_debug_axes_gizmos);
 }
 
 /// 1. Responsabilidad única (Startup): Crea la malla sólida y transparente del grid en el suelo.

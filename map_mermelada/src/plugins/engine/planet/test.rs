@@ -42,7 +42,7 @@ fn init(mut commands: Commands) {
 pub const EARTH_RADIUS: f32 = 6_378_137.0;
 
 /// Altura máxima de las montañas en la Tierra (el Everest). Se escala con el radio.
-const MOUNTAIN_HEIGHT: f64 = 8_848.0;
+const MOUNTAIN_HEIGHT: f64 = 800_848.0;
 
 /// Octavas FIJAS del relieve: suficientes para llegar a ~1 m en la Tierra. Fijas (y no
 /// según el zoom) para que un mismo punto tenga la misma altura en todos los niveles:
